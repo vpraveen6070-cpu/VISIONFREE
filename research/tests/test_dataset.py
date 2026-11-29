@@ -3,7 +3,6 @@ test_dataset.py — Test Suite for Synthetic Benchmark Dataset and Manifest
 Part of VISIONFREE Phase 5.0 / 5.0.1 Research Environment.
 """
 
-import json
 import tempfile
 from pathlib import Path
 
@@ -12,7 +11,6 @@ import pytest
 from PIL import Image
 
 from visionfree_research.dataset_generator import (
-    BenchmarkDatasetGenerator,
     generate_benchmark_dataset,
     linear_to_srgb,
     resolve_font,

@@ -22,7 +22,6 @@ from PIL import Image
 
 from visionfree_research.optics.fourier_optics import PSFResult
 from visionfree_research.simulation.display_geometry import (
-    DisplayGeometry,
     SCENARIO_DESKTOP_STANDARD,
 )
 from visionfree_research.simulation.experiments import (

@@ -39,7 +39,7 @@ from typing import Dict, Union
 
 import numpy as np
 
-from .power_vectors import PowerVector, construct_power_matrix
+from .power_vectors import PowerVector
 
 # Default sign convention parameter: +1.0 represents OPD lead (consistent with Research Plan 5.3)
 DEFAULT_SIGMA: float = 1.0

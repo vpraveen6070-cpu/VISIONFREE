@@ -16,7 +16,7 @@ optical energy integrated over that pixel's physical area:
 
 To avoid discretization artifacts (such as aliasing the central Airy core or severe defocus rings),
 this module computes cell integrals using vectorized subpixel numerical quadrature:
-    - Each image pixel cell is partitioned into an M x M subpixel grid (default M = 5).
+    - Each image pixel cell is partitioned into an M x M subpixel grid (default M = 7).
     - The continuous PSF is evaluated via regular-grid 2D interpolation.
     - Subpixel values are integrated across the pixel cell area.
 
@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
@@ -210,7 +210,7 @@ def create_image_psf_kernel(
         display_geometry: DisplayGeometry specifying display pitch and viewing distance.
         target_retained_energy: Energy retention fraction threshold in (0.0, 1.0], default 0.999.
         kernel_radius_pixels: Optional explicit half-width k. If provided, overrides auto-sizing.
-        subpixel_quadrature_samples: Quadrature points M along each cell axis (default 5).
+        subpixel_quadrature_samples: Quadrature points M along each cell axis (default 7).
         max_radius_pixels: Maximum allowed half-width k (default 127).
 
     Returns:

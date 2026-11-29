@@ -17,10 +17,8 @@ from __future__ import annotations
 
 import math
 import numpy as np
-import pytest
 
 from visionfree_research.optics.fourier_optics import (
-    DEFAULT_FOCAL_LENGTH_EYE,
     DEFAULT_WAVELENGTH_PHOTOPIC,
     analytical_diffraction_limited_mtf,
     compute_otf,

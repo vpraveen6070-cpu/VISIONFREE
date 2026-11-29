@@ -1,14 +1,20 @@
 """
-visionfree_research.simulation — Forward Optical Blur Simulation Package
-Part of VISIONFREE Phase 5.3: Forward Optical Blur Simulation Engine.
+visionfree_research.simulation — Forward Optical Simulation & Inverse Pre-Compensation Package.
+Part of VISIONFREE Phase 5.3 (Forward Optical Blur) & Phase 5.4 (Inverse Optical Pre-Compensation).
 
 Provides modules to model paraxial display geometry, IEC 61966-2-1 photometric linearization,
 resampling of Phase 5.2 Point Spread Functions into discrete image-space convolution kernels,
-physical 2D spatial convolution, and descriptive image fidelity metrics.
+physical 2D spatial and Fourier convolution, exact adjoint operators, Wiener deconvolution,
+Tikhonov regularization, and display-constrained bounded convex optimization.
 """
 
 from __future__ import annotations
 
+from .constrained_precomp import (
+    ConstrainedPrecompResult,
+    ConstrainedSolverConfig,
+    solve_constrained_precompensation,
+)
 from .convolution import (
     ConvolutionResult,
     compare_direct_vs_fft,
@@ -28,6 +34,19 @@ from .forward_model import (
     save_simulation_result,
     simulate_forward_blur,
 )
+from .inverse_operators import (
+    ForwardBlurOperator,
+    discrete_divergence_adjoint,
+    discrete_gradient,
+    discrete_laplacian,
+    verify_gradient_adjoint,
+)
+from .inverse_problem import (
+    InverseOpticalProblem,
+    InverseProblemConfig,
+    ObjectiveDiagnostics,
+    laplacian_spectral_norm_bound,
+)
 from .photometry import (
     linear_to_srgb,
     srgb_to_linear,
@@ -36,6 +55,20 @@ from .photometry import (
 from .psf_kernel import (
     PSFKernelResult,
     create_image_psf_kernel,
+)
+from .richardson_lucy import (
+    RichardsonLucyResult,
+    solve_richardson_lucy,
+)
+from .tikhonov import (
+    TikhonovResult,
+    solve_tikhonov_cg,
+    solve_tikhonov_fourier,
+)
+from .wiener_precomp import (
+    WienerResult,
+    compute_otf_2d,
+    compute_wiener_precompensation,
 )
 
 __all__ = [
@@ -62,4 +95,27 @@ __all__ = [
     "SimulationResult",
     "simulate_forward_blur",
     "save_simulation_result",
+    # Phase 5.4 Inverse Operators
+    "ForwardBlurOperator",
+    "discrete_gradient",
+    "discrete_divergence_adjoint",
+    "discrete_laplacian",
+    "verify_gradient_adjoint",
+    # Phase 5.4 Inverse Problem
+    "InverseProblemConfig",
+    "ObjectiveDiagnostics",
+    "InverseOpticalProblem",
+    "laplacian_spectral_norm_bound",
+    # Phase 5.4 Solvers
+    "WienerResult",
+    "compute_otf_2d",
+    "compute_wiener_precompensation",
+    "TikhonovResult",
+    "solve_tikhonov_fourier",
+    "solve_tikhonov_cg",
+    "ConstrainedSolverConfig",
+    "ConstrainedPrecompResult",
+    "solve_constrained_precompensation",
+    "RichardsonLucyResult",
+    "solve_richardson_lucy",
 ]

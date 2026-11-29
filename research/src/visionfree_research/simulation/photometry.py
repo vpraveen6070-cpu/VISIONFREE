@@ -37,7 +37,6 @@ across spectral color primaries in Phase 5.4+.
 
 from __future__ import annotations
 
-import math
 from typing import Tuple, Union
 
 import numpy as np

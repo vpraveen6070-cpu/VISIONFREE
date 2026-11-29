@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Dict, Any, Union
+from typing import Any, Dict
 
 import numpy as np
 

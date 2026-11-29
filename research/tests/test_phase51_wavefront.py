@@ -21,7 +21,6 @@ import pytest
 
 from visionfree_research.optics.power_vectors import PowerVector
 from visionfree_research.optics.wavefront import (
-    DEFAULT_SIGMA,
     quadratic_wavefront,
     seidel_wavefront_coefficients,
 )

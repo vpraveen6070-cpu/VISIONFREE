@@ -14,7 +14,6 @@ Verifies:
 
 from __future__ import annotations
 
-import math
 import numpy as np
 import pytest
 
@@ -22,7 +21,6 @@ from visionfree_research.simulation.convolution import (
     convolve_linear_image,
     compare_direct_vs_fft,
     verify_constant_invariance,
-    ConvolutionResult,
 )
 
 

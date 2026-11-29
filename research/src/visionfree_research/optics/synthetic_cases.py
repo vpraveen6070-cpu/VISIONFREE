@@ -19,8 +19,6 @@ from typing import Dict, Optional, Tuple
 
 import numpy as np
 
-from .power_vectors import PowerVector, Prescription
-
 
 @dataclass(frozen=True)
 class AnalyticalCase:

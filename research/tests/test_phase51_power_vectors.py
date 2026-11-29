@@ -21,14 +21,10 @@ import numpy as np
 import pytest
 
 from visionfree_research.optics.power_vectors import (
-    DEFAULT_TOLERANCE,
     PowerVector,
     Prescription,
-    construct_power_matrix,
     decompose_power_matrix,
-    meridional_power,
     power_matrix_meridional_power,
-    power_vector_to_prescription,
     prescription_to_power_vector,
 )
 from visionfree_research.optics.synthetic_cases import get_canonical_synthetic_cases

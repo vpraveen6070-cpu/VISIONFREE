@@ -21,10 +21,9 @@ visual perception, or clinical acuity outcomes for any individual.
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Union
 
 import numpy as np
 from PIL import Image

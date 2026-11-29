@@ -17,14 +17,9 @@ Tests:
 from __future__ import annotations
 
 import math
-import numpy as np
 import pytest
 
 from visionfree_research.optics.sampling import (
-    DEFAULT_SAFETY_FACTOR,
-    DEFAULT_SPAN_FACTOR,
-    DEFAULT_WAVELENGTH_PHOTOPIC,
-    FFTPupilGrid,
     compute_max_phase_gradient,
     compute_nyquist_grid_size,
     create_fft_pupil_grid,

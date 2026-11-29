@@ -21,9 +21,7 @@ import pytest
 
 from visionfree_research.optics.fourier_optics import PSFResult
 from visionfree_research.simulation.display_geometry import (
-    DisplayGeometry,
     SCENARIO_DESKTOP_STANDARD,
-    SCENARIO_LAPTOP_HIGHDPI,
 )
 from visionfree_research.simulation.experiments import (
     OpticalCaseConfig,
@@ -32,8 +30,6 @@ from visionfree_research.simulation.experiments import (
 from visionfree_research.simulation.psf_kernel import (
     create_image_psf_kernel,
     PSFKernelResult,
-    DEFAULT_RETAINED_ENERGY_FRACTION,
-    DEFAULT_SUBPIXEL_QUADRATURE,
 )
 
 

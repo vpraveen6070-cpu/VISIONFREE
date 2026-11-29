@@ -22,7 +22,6 @@ Scientific Notice:
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 import matplotlib
@@ -31,7 +30,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from visionfree_research.optics.power_vectors import PowerVector
 from visionfree_research.simulation.display_geometry import SCENARIO_DESKTOP_STANDARD
 from visionfree_research.simulation.experiments import CANONICAL_SIMULATION_CASES, compute_optical_case_psf
 from visionfree_research.simulation.forward_model import simulate_forward_blur

@@ -12,8 +12,6 @@ from visionfree_research.simulation.display_geometry import (
     DEFAULT_FOCAL_LENGTH_EYE,
     DisplayGeometry,
     SCENARIO_DESKTOP_STANDARD,
-    SCENARIO_LAPTOP_HIGHDPI,
-    SCENARIO_MOBILE_SMARTPHONE,
     STANDARD_DISPLAY_SCENARIOS,
 )
 

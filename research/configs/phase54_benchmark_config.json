@@ -1,0 +1,80 @@
+{
+  "benchmark_name": "VISIONFREE Phase 5.4 Complete Inverse Optical Pre-Compensation Benchmark",
+  "version": "1.0.0",
+  "random_seed": 42,
+  "display_scenario": "desktop_standard",
+  "psf_subpixel_quadrature": 7,
+  "boundary_mode": "symmetric",
+  "dataset_manifest_path": "research/data/benchmarks/dataset_manifest.json",
+  "targets_dir": "research/data/benchmarks/targets",
+  "output_dir": "research/results/phase54",
+  "optical_cases": [
+    "case0_diffraction_limited",
+    "case1_mild_defocus",
+    "case2_moderate_defocus",
+    "case3_strong_defocus",
+    "case4_wtr_astigmatism",
+    "case6_oblique_astigmatism"
+  ],
+  "methods": {
+    "wiener": {
+      "snr_param": 0.001,
+      "smoothness_weight": 0.0,
+      "clamp_output": true
+    },
+    "tikhonov_gradient": {
+      "lambda_reg": 0.001,
+      "reg_type": "gradient",
+      "solver": "fourier",
+      "clamp_output": true
+    },
+    "tikhonov_identity": {
+      "lambda_reg": 0.001,
+      "reg_type": "identity",
+      "solver": "fourier",
+      "clamp_output": true
+    },
+    "tikhonov_laplacian": {
+      "lambda_reg": 0.001,
+      "reg_type": "laplacian",
+      "solver": "fourier",
+      "clamp_output": true
+    },
+    "constrained_fista": {
+      "method": "fista",
+      "lambda_smooth": 0.0001,
+      "lambda_deviation": 0.0001,
+      "max_iter": 150,
+      "tol_step": 1e-05,
+      "tol_obj": 1e-06,
+      "step_size_scale": 1.0
+    },
+    "richardson_lucy": {
+      "num_iterations": 30,
+      "epsilon": 1e-12,
+      "clamp_output": true
+    }
+  },
+  "regularization_sweep": {
+    "target_filenames": [
+      "text_sans_18pt_regular_bow.png",
+      "contrast_bars_michelson_25.png"
+    ],
+    "optical_case": "case2_moderate_defocus",
+    "lambdas": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "operational_acceptance_criteria": {
+    "min_psnr_srgb_gain_db": 0.1,
+    "require_rmse_linear_reduction": true,
+    "max_halo_ringing_rms_increase": 0.02,
+    "bounds": [0.0, 1.0]
+  },
+  "disclaimer": "All benchmark results evaluate synthetic mathematical models on offline 512x512 test images. Numerical metrics do not represent human perceptual performance or clinical visual acuity."
+}

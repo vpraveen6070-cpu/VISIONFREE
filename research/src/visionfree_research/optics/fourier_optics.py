@@ -22,18 +22,16 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Dict, Optional, Tuple, Union
 
 import numpy as np
 from scipy.fft import fft2, fftshift, ifft2, ifftshift
 from scipy.special import j0, j1
 
 from .sampling import (
-    DEFAULT_SAFETY_FACTOR,
     DEFAULT_SPAN_FACTOR,
     DEFAULT_WAVELENGTH_PHOTOPIC,
     FFTPupilGrid,
-    create_fft_pupil_grid,
 )
 
 # Standard human reduced-eye posterior focal length in vitreous humor (17 mm)

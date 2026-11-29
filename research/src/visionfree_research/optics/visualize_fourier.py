@@ -36,7 +36,6 @@ from visionfree_research.optics.fourier_optics import (
     DEFAULT_WAVELENGTH_PHOTOPIC,
     analytical_airy_psf,
     analytical_airy_zeros,
-    analytical_diffraction_limited_mtf,
     compute_otf,
     compute_psf,
     fraunhofer_propagation,

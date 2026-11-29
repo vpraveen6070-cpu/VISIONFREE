@@ -1,282 +1,203 @@
 # VISIONFREE
 
-**Computational Digital Content Adaptation Prototype for Personalized Reading Comfort**
+**Accessible Web Typography Chrome Extension (`v0.4.1`, Phases 1–4.1) & Offline Computational Optics Research Platform (Phases 5.0–5.4)**
 
-> **Phase 4 Release (v0.4.0)** — Vision Assessment & Display Calibration System
-
----
-
-## 1. Project Introduction
-
-VISIONFREE is an exploratory Chrome extension designed to investigate how digital webpage content can be computationally preprocessed to match an individual's visual reading comfort.
-
-### Core Operating Philosophy:
-- **Direct in-page modification:** Operates directly on the host webpage's DOM and styles.
-- **Zero screen capture:** Uses no screenshots, screen recording, external windows, or canvas mirrors.
-- **Full interactivity:** Original links, buttons, form inputs, scrolling, and text selection remain completely functional and responsive.
-- **Non-destructive:** Activating VISIONFREE applies subtle, reversible typographic adaptation; disabling it restores the host webpage to its pristine, original state with zero residual changes.
-- **Strict Privacy Isolation:** Clinical spectacles prescription values (SPH, CYL, Axis) remain within trusted extension storage contexts and are **never** injected into the webpage DOM or altered by assessment tasks.
-- **Display Calibration & Visual Tasks (Phase 4):** Provides physical display scaling calibration, visual-angle-based Tumbling E acuity tasks, relative contrast assessment, and standardized reading performance evaluation.
-- **Important Scientific Disclaimer:** VISIONFREE is a digital content-adaptation prototype. Assessment features are screen-based experimental observations designed to support future display research. They do **not** diagnose eyesight, measure clinical visual acuity, or replace prescribed spectacles.
+> [!WARNING]
+> **EXPERIMENTAL RESEARCH PROTOTYPE — NOT A MEDICAL DEVICE OR CLINICAL TOOL**  
+> VISIONFREE does **not** diagnose ocular pathology, cure or treat myopia/astigmatism/presbyopia, replace prescribed spectacles or contact lenses, or guarantee improved human visual acuity or reading speed. All Phase 5 optical simulations evaluate synthetic monochromatic computational models on `512x512` test images (`seed=42`), not human participants. See [`docs/SCIENTIFIC_LIMITATIONS_AND_SAFETY.md`](docs/SCIENTIFIC_LIMITATIONS_AND_SAFETY.md).
 
 ---
 
-## 2. Phase 4 Objectives & Features Implemented
+## 1. Project Overview & Problem Statement
 
-Phase 4 introduces a dedicated **Vision Assessment & Display Calibration System** inside the full-page Options interface:
+Digital screens force readers with varied visual preferences and refractive errors into uniform default typography and optical viewing conditions. At the same time, computational display literature frequently proposes software "blur pre-compensation" without rigorously bounding pixel luminance ($0 \le U \le 1$) or auditing mathematical adjoints, boundary padding, and linear-light photometry.
 
-1. **Interactive Display Calibration:**
-   - **Physical Ruler Calibration:** Displays a horizontal reference bar with an interactive slider. The user measures the bar against a physical metric ruler and adjusts the slider until it measures **exactly 100 millimeters (10 cm)**.
-   - **Empirical Scale Derivation:** Calculates the relationship between browser CSS pixels and physical display millimeters:
-     $$\text{Pixels per mm (px/mm)} = \frac{\text{Slider CSS Pixels}}{100 \text{ mm}}$$
-   - **Viewing Distance Input:** Records the user's manual eye-to-screen distance (in centimeters, e.g. 50 cm).
-   - **Hardware Metrology:** Gathers `window.devicePixelRatio`, viewport dimensions, and screen resolution.
-2. **Experimental Visual Acuity Task (Tumbling E):**
-   - **Standard Optotypes:** Displays the Tumbling E symbol in four randomized cardinal orientations: Up ($\uparrow$), Down ($\downarrow$), Left ($\leftarrow$), Right ($\rightarrow$).
-   - **Visual Angle Geometry:** Calculates optotype physical height using standard ophthalmic visual angle formulas:
-     $$\text{Physical Height (mm)} = 2 \times \text{Viewing Distance (mm)} \times \tan\left(\frac{\theta \text{ (arcmin)}}{2 \times 60} \times \frac{\pi}{180}\right)$$
-   - **Adaptive Difficulty:** Progresses through 6 visual angle levels (from $30.0$ arcmin down to $5.0$ arcmin reference level).
-   - **Monocular Protocol:** Dedicated separate testing and records for **Right Eye (OD)** and **Left Eye (OS)**.
-   - **Keyboard & Button Input:** Responds to on-screen directional buttons or keyboard arrow keys (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`).
-   - **Calibration Fallback:** Supports calibrated screen testing with an uncalibrated exploratory mode when calibration is absent.
-3. **Relative Contrast Perception Assessment:**
-   - Evaluates contrast perception by presenting optotypes against a neutral background across seven progressive contrast tiers ($100\%$, $50\%$, $25\%$, $12\%$, $6\%$, $3\%$, $1.5\%$).
-   - Estimates the relative threshold where contrast can no longer be resolved.
-   - Explicitly notes display limitations (ambient lighting, gamma, and OS display processing).
-4. **Standardized Reading-Performance Assessment:**
-   - Presents a standardized 96-word passage on digital typography and visual fatigue.
-   - Real-time stopwatch timer measures reading duration.
-   - Computes reading pace in Words Per Minute (WPM):
-     $$\text{WPM} = \frac{\text{Word Count}}{\text{Time in Minutes}}$$
-   - Records subjective reading comfort on a 1–5 scale.
-5. **Assessment History & Results Reporting:**
-   - Displays a structured table of recorded results (Display Calibration, OD/OS Acuity, Contrast, and Reading WPM) associated with the currently selected vision profile.
-   - One-click clear functionality to delete assessment records.
-6. **Strict Clinical Isolation:**
-   - Assessment records are stored under `visionfree_assessments` in `chrome.storage.local`.
-   - Prescription parameters (SPH, CYL, Axis) are strictly protected and never modified by assessment routines.
+VISIONFREE addresses both domains safely across a **strictly decoupled two-tier architecture**:
+1. **Tier A — Chrome Extension (`v0.4.1`, Manifest V3):** Gives users reversible, in-page typographic readability controls (line spacing, letter spacing, font-weight adjustments, contrast toggling), isolated profile storage, manual physical display calibration (`100 mm` ruler), and non-clinical self-observation tasks.
+2. **Tier B — Offline Computational Optics Engine (`research/`, Phases 5.0–5.4):** Evaluates mathematically from first principles whether bounded ($0 \le U \le 1$) inverse optical pre-compensation on ordinary 2D displays can improve retinal-plane contrast reconstruction under paraxial defocus and astigmatism—and maps exact physical OTF nulls and hardware gamut limits where compensation fails.
 
 ---
 
-## 3. Project Folder Structure
+## 2. Two-Tier System Architecture
 
-```
-VISIONFREE/
-├── manifest.json              # Extension metadata, MV3 declarations, and permissions (v0.4.0)
-├── background/
-│   └── service-worker.js      # Toolbar click handler, badge controller, & live settings broadcaster
-├── options/
-│   ├── options.html           # Full-page workspace: Tab 1 (Profiles) & Tab 2 (Assessment Suite)
-│   ├── options.css            # Styles for calibration ruler, test arenas, and reading passage
-│   └── options.js             # Controller for profile management, calibration math, and task runners
-├── content/
-│   ├── content.js             # Webpage content script coordinator and message router
-│   ├── styler.js              # Scoped CSS styling engine with element exemptions
-│   └── observer.js            # MutationObserver for SPA client-side route transitions
-├── core/
-│   ├── assessment.js          # Calibration geometry, visual angle formulas, & reading metrics
-│   ├── profiles.js            # Profile schema definition, prescription validation, and presets
-│   └── storage.js             # Storage abstraction module (assessment isolation & session state)
-├── assets/
-│   └── icons/                 # Valid RGBA PNG icons (16, 32, 48, 128 px)
-└── README.md                  # Comprehensive documentation and developer guide
-```
+- **Chrome Extension (Client Browser, Phases 1–4.1):** Pure vanilla HTML/CSS/JS running offline with minimal permissions (`storage`, `activeTab`, `scripting`). User profiles stay isolated in `TRUSTED_CONTEXTS`; host webpages receive only four CSS typography fields.
+- **Offline Research Platform (`research/`, Phases 5.0–5.4):** Completely air-gapped from browser APIs, webpage DOMs, and personal user storage. Consumes only deterministic synthetic `512x512` targets and canonical synthetic prescriptions.
+
+Read the full architectural specification and Mermaid diagrams in [`docs/FINAL_SYSTEM_ARCHITECTURE.md`](docs/FINAL_SYSTEM_ARCHITECTURE.md).
 
 ---
 
-## 4. Assessment Data Storage Schema (v4.0.0)
+## 3. Chrome Extension Functionality (Phases 1–4.1)
 
-Assessment results are stored in `chrome.storage.local` under the key `visionfree_assessments`, indexed by `profileId`:
-
-```json
-{
-  "visionfree_assessments": {
-    "prof_l9x1z2_k89a1": {
-      "profileId": "prof_l9x1z2_k89a1",
-      "schemaVersion": "4.0.0",
-      "updatedAt": 1700000050000,
-      "calibration": {
-        "isCalibrated": true,
-        "pxPerMm": 3.78,
-        "sliderPx": 378,
-        "targetMm": 100,
-        "viewingDistanceCm": 50,
-        "viewportWidth": 1920,
-        "viewportHeight": 1080,
-        "devicePixelRatio": 2,
-        "calibratedAt": 1700000000000
-      },
-      "visualAcuity": {
-        "rightEye": {
-          "completed": true,
-          "smallestSizeArcmin": 7.5,
-          "thresholdAccuracy": "4/5 (80%)",
-          "totalQuestions": 30,
-          "correctAnswers": 22,
-          "accuracyPercent": 73.33,
-          "perLevelResults": [
-            { "levelIndex": 1, "arcmin": 30.0, "trials": 5, "correct": 5, "accuracyPercent": 100, "passed": true },
-            { "levelIndex": 2, "arcmin": 20.0, "trials": 5, "correct": 5, "accuracyPercent": 100, "passed": true },
-            { "levelIndex": 3, "arcmin": 15.0, "trials": 5, "correct": 4, "accuracyPercent": 80,  passed: true },
-            { "levelIndex": 4, "arcmin": 10.0, "trials": 5, "correct": 4, "accuracyPercent": 80,  passed: true },
-            { "levelIndex": 5, "arcmin": 7.5,  trials: 5, correct: 4, "accuracyPercent": 80,  passed: true },
-            { "levelIndex": 6, "arcmin": 5.0,  trials: 5, correct: 0, "accuracyPercent": 0,   passed: false }
-          ],
-          "calibrated": true,
-          "timestamp": 1700000020000
-        },
-        "leftEye": null
-      },
-      "contrast": {
-        "completed": true,
-        "thresholdPercent": 6.0,
-        "thresholdAccuracy": "3/4 (75%)",
-        "totalLevelsTested": 5,
-        "totalQuestions": 20,
-        "correctAnswers": 18,
-        "accuracyPercent": 90.0,
-        "calibrated": true,
-        "timestamp": 1700000030000
-      },
-      "reading": {
-        "completed": true,
-        "wpm": 215,
-        "readingTimeSeconds": 24.0,
-        "wordCount": 86,
-        "comfortRating": 4,
-        "comprehensionQuestionsTotal": 4,
-        "comprehensionCorrect": 4,
-        "comprehensionAccuracyPercent": 100,
-        "timestamp": 1700000040000
-      }
-    }
-  }
-}
-```
+| Component | Module(s) | Capabilities Implemented |
+| :--- | :--- | :--- |
+| **Extension Manifest** | [`manifest.json`](manifest.json) | Manifest V3 (`v0.4.1`), zero external CDN/network calls, full-tab Options Workspace (`open_in_tab: true`). |
+| **Profile & Validation Schema** | [`core/profiles.js`](core/profiles.js) | Profile Schema `v2.0.0`, optional SPH/CYL/Axis ophthalmic validation, and four neutral display presets (`Standard Reading`, `Spacious Reading`, `High Contrast`, `Compact Reading`). |
+| **Storage & Trust Sanitizer** | [`core/storage.js`](core/storage.js) | Configures `chrome.storage.local` to `TRUSTED_CONTEXTS`, migrates legacy schemas safely, and filters all outbound DOM messages through `sanitizeDisplayPreferences()`. |
+| **Service Worker** | [`background/service-worker.js`](background/service-worker.js) | Per-tab session state (`chrome.storage.session`), URL safety gating (`isInjectableUrl`), programmatic script injection, and live preference syncing. |
+| **Reversible DOM Engine** | [`content/styler.js`](content/styler.js), [`content/observer.js`](content/observer.js), [`content/content.js`](content/content.js) | Scoped CSS stylesheet (`#visionfree-engine-style`) preserving interactive UI, code blocks, SVG/media, plus debounced (`150 ms`) SPA `MutationObserver` and instant cleanup on disable. |
+| **Calibration & Tasks Workspace** | [`options/options.html`](options/options.html), [`options/options.js`](options/options.js), [`core/assessment.js`](core/assessment.js) | Manual `100 mm` ruler screen scaling (`px/mm`), zoom/resolution change warnings, non-clinical `5x5` Tumbling E SVG visual threshold check, IEC 61966-2-1 sRGB contrast step task, and an **86-word** timed reading passage with comprehension questions (`WPM`, accuracy). |
 
 ---
 
-## 5. Phase 4 Technical Corrections & Scientific Methodology
+## 4. Offline Computational Optics Research Engine (Phases 5.0–5.4)
 
-In accordance with rigorous psychophysical and browser-based assessment methodology, the following corrections have been implemented:
-
-1. **Experimental 5×5 Tumbling E Optotype (5:5:1 Geometric Proportions):**
-   - The visual task presents an **experimental 5×5 Tumbling E optotype with 5:5:1 geometric proportions** (5 units total height, 5 units total width, 1 unit stroke thickness, 1 unit gap height).
-   - This task is an experimental screen-based visual observation. It does **not** claim clinical ISO 8596 certification, standardised clinical measurement, or professional visual-acuity diagnosis.
-
-2. **Visual Acuity Aggregate Statistics & Scoring Rules:**
-   - Evaluates **5 randomized trials per size level** (avoiding immediate orientation repeats).
-   - **Operational Threshold Rule:** Requires at least **4 out of 5 correct (80%)** at a given level before advancing to smaller optotypes. Under independent, uniformly random guessing (4 choices), the theoretical per-level probability of guessing $\ge 4/5$ is $P(X \ge 4) = 1.56\%$. However, this is an operational experimental threshold rule and does not prove clinical accuracy or establish high overall statistical confidence across repeated testing blocks.
-   - **Aggregate Consistency:** All administered trials across all tested levels (including the final failed level) are strictly counted in `totalQuestions` and `correctAnswers`. For example, a user completing 5 passed levels and failing the 6th level with 22 correct answers out of 30 total administered trials has an aggregate accuracy of exactly **73.33%** ($22 / 30$), while their separate identified threshold size is recorded as **7.5 arcmin**.
-   - Incomplete or cancelled tasks do not generate completed-result records.
-
-3. **sRGB Non-Linear Electro-Optical Contrast Encoding:**
-   - Stimulus foreground text colors are computed using the standard non-linear sRGB electro-optical transfer function (IEC 61966-2-1), correcting previous naive linear approximations:
-     - Normalized contrast: $C = \text{contrastPercentage} / 100$
-     - Target foreground relative luminance: $L = 1 - C$
-     - Non-linear sRGB channel:
-       $$S = \begin{cases} 12.92 \times L & \text{if } L \le 0.0031308 \\ 1.055 \times L^{1/2.4} - 0.055 & \text{otherwise} \end{cases}$$
-     - 8-bit channel: $\text{RGB} = \text{round}(255 \times S)$
-   - Distinguishes nominal sRGB-relative-luminance contrast from physical calibrated monitor luminance. Does not claim to correct hardware monitor gamma or guarantee absolute physical candela/$\text{m}^2$ luminance.
-   - **Operational Threshold Rule:** Requires at least **3 out of 4 correct (75%)** (theoretical random-guessing probability $P(X \ge 3) = 5.08\%$) to advance to lower contrast tiers.
-
-4. **Programmatic Reading Passage Word Count:**
-   - The standardized reading passage word count is computed programmatically at runtime (`countWords` $\rightarrow$ exactly **86 words**) rather than relying on an unverified hardcoded count.
-   - WPM calculations directly utilize the verified 86-word count ($\text{WPM} = \text{round}(86 / (\text{seconds} / 60))$).
-   - Speed (WPM), reading time, 4-question comprehension score, and subjective comfort (1–5) are stored and reported as distinct metrics.
-
-5. **Display Calibration Reliability & Stale Detection Limitations:**
-   - Physical ruler calibration establishes $\text{px}/\text{mm}$ scaling and snapshots `devicePixelRatio` (DPR) and `screen.width`/`screen.height`.
-   - Browser window resizing alone on the same display does **not** invalidate calibration since physical pixel pitch remains unchanged.
-   - Meaningful changes in DPR (browser zoom) or screen resolution trigger a review banner: *"Display conditions may have changed. Please verify calibration."*
-   - **Limitation Notice:** Web browsers cannot detect physical monitor changes if screen resolution and DPR match. Users are advised to recalibrate manually when swapping physical monitors.
+- **Phase 5.0 (`dataset_generator.py`, `dataset_manifest.json`):** Deterministic `seed=42` benchmark suite of **42 synthetic `512x512` 8-bit grayscale sRGB PNGs** verified by SHA-256 checksums across 5 image categories (`text`: 13, `line`: 9, `contrast`: 8, `geometric`: 7, `edge`: 5).
+- **Phase 5.1 (`optics/`):** Thibos $(M, J_0, J_{45})$ power vectors, $2 \times 2$ dioptric power matrix $F$, and quadratic exit-pupil wavefront OPD (`power_vectors.py`, `wavefront.py`, `pupil.py`).
+- **Phase 5.2 (`optics/sampling.py`, `optics/fourier_optics.py`):** Nyquist phase-gradient pupil sampling and Fraunhofer PSF/OTF/MTF/PTF propagation; Airy first dark ring verified at `2.8509783708354544 µm` with `0.0044%`–`0.0062%` cubic-spline error, and Duffieux MTF max error `< 8.0e-4`.
+- **Phase 5.3 (`simulation/photometry.py`, `display_geometry.py`, `psf_kernel.py`, `convolution.py`, `forward_model.py`):** Exact IEC 61966-2-1 sRGB $\leftrightarrow$ linear-light conversion, paraxial screen-to-retina scaling (`desktop_standard`, `laptop_highdpi`, `mobile_smartphone`), $7 \times 7$ subpixel midpoint quadrature PSF kernel integration ($\ge 99.9\%$ computational window energy), and verified direct/FFT convolution (`< 1e-14`).
+- **Phase 5.4 & 5.4.1 Audit (`simulation/inverse_operators.py`, `inverse_problem.py`, `wiener_precomp.py`, `tikhonov.py`, `richardson_lucy.py`, `constrained_precomp.py`, `experiments_precomp.py`):**
+  - Exact linear/affine decomposition $H(U) = H_0(U) + b$ with vectorized fold-back adjoints (`< 1e-14`), per-shape spectral norms, exact global Lipschitz constant (`< 16 * lambda_s` smoothness term), $H_0^*(\mathbf{1})$-normalized Richardson–Lucy, and **Monotone FISTA (`MFISTA`)** enforcing $0.0 \le U \le 1.0$ inside every iteration.
 
 ---
 
-## 6. How to Load and Test Locally on Your Mac
+## 5. Technology Stack
 
-### Step 1: Reload Extension
-1. Open Google Chrome and navigate to `chrome://extensions`.
-2. Locate the **VISIONFREE** card (version `0.4.1`).
-3. Click the circular **Reload** icon on the card.
-
-### Step 2: Open Assessment Workspace
-1. Right-click the **VISIONFREE** toolbar icon $\rightarrow$ select **Options**.
-2. Click the second navigation tab at the top: **Vision Assessment & Calibration**.
-
-### Step 3: Run Display Calibration & Test Stale Detection
-1. Hold a metric ruler up against your monitor.
-2. Adjust the slider until the blue reference bar measures **exactly 100 mm (10 cm)**.
-3. Enter your measured viewing distance (e.g., `50` cm).
-4. Click **Save Display Calibration**. Notice the badge changes to green: `Calibrated (X.XX px/mm)`.
-5. *Test Zoom Invalidation:* Press `Cmd + +` to zoom. Notice the advisory banner appears: *"Display conditions may have changed. Please verify calibration."* Reset zoom with `Cmd + 0`.
-6. *Verify Window Resizing Behavior:* Resize the browser window width and height. Notice that calibration remains valid and does not trigger false stale warnings.
-
-### Step 4: Run Multi-Trial Visual Acuity Task
-1. Select **Right Eye (OD)** and gently cover your left eye.
-2. Click **Start Visual Task**.
-3. Use the arrow keys (`↑`, `↓`, `←`, `→`) or click on-screen buttons.
-4. Each level tests **5 randomized trials**. Note how it requires at least 4/5 correct to advance.
-5. Try clicking **Pause** and **Resume** to verify task lifecycle controls.
-6. Upon completing or failing a level, review the per-level breakdown: notice that all administered trials (e.g. 30) are counted towards the aggregate accuracy (e.g. 73.33%), while the threshold is reported separately.
-
-### Step 5: Run Multi-Trial Relative Contrast Task
-1. Click **Start Contrast Task**.
-2. Each tier tests **4 randomized trials** with sRGB non-linear contrast reduction.
-3. Requires $\ge 3/4$ (75%) correct to advance. Review your threshold result.
-
-### Step 6: Run Reading Performance Task & Comprehension Evaluation
-1. Click **Start Reading**. The paragraph text will unblur and the live stopwatch starts.
-2. Read the 86-word passage at your normal pace.
-3. Click **Finished Reading**.
-4. The 4-question comprehension evaluation appears. Select answers for all 4 questions.
-5. Select a comfort rating (1–5) and click **Submit Comprehension & Save**.
-6. Review your separate metrics: Reading Speed (WPM, calculated with 86 words), Reading Time, Comprehension Score, and Comfort Score.
-
-### Step 7: Inspect History & Persistence
-1. Scroll down to Section 4F: verify your new assessment entries appear in the records table with exact threshold accuracies.
-2. Refresh the browser tab (`Cmd + R`) to confirm that records persist cleanly from `chrome.storage.local`.
+| Layer | Technologies & Pinned Versions |
+| :--- | :--- |
+| **Chrome Extension** | Chrome Manifest V3, Vanilla JavaScript (ES6+), HTML5, CSS3, Node.js `v22.23.1` (test runner, zero runtime NPM dependencies) |
+| **Python 3.14 (Primary Research)** | `Python 3.14.10` (`arm64`), `numpy==2.5.5`, `scipy==1.18.1`, `matplotlib==3.11.2`, `pillow==13.0.0`, `scikit-image==0.26.0`, `pytest==9.2.0` |
+| **Python 3.9 (Legacy Compat.)** | `Python 3.9.6` (`arm64`), `numpy==2.0.2`, `scipy==1.13.1`, `matplotlib==3.9.4`, `pillow==11.3.0`, `scikit-image==0.24.0`, `pytest==8.4.2` |
 
 ---
 
-## 7. Automated Test Suite Results
-
-The automated test suite (`node tests/test_phase4.js`) verifies all 6 assessment domains:
+## 6. Repository Structure
 
 ```text
-================================================================
-🧪 VISIONFREE — Phase 4 Final Technical Corrections Test Suite
-================================================================
-
-✅ 1. Loaded core/assessment.js successfully.
-
---- Test 1: Experimental 5x5 Tumbling E (5:5:1 Proportions) ---
-✅ Experimental 5x5 Tumbling E correctly generated with 5:5:1 geometric proportions.
-
---- Test 2: Visual Acuity Multi-Trial Aggregate Consistency ---
-✅ Visual acuity aggregate consistency verified: 22/30 trials = 73.33% (Threshold: 7.5 arcmin).
-
---- Test 3: sRGB Non-Linear Electro-Optical Contrast Encoding & Decoding ---
-✅ sRGB non-linear contrast encoding and round-trip decoding verified for all tiers (100%, 50%, 25%, 6%, 1.5%).
-
---- Test 4: Reading Passage Programmatic Word Count & WPM ---
-✅ Reading passage programmatic word count verified: exactly 86 words (WPM: 30s=172, 24s=215).
-
---- Test 5: Calibration Stale Detection & Limitations ---
-✅ Calibration stale-detection behavior and limitations verified (resizing does not invalidate; DPR/resolution does).
-
---- Test 6: Storage Schema Consistency & Prescription Isolation ---
-✅ Storage schema consistency and prescription isolation verified.
-
-================================================================
-🎉 ALL PHASE 4 FINAL TECHNICAL CORRECTIONS TESTS PASSED!
-================================================================
+VISION FREE/
+├── manifest.json                         # Chrome Manifest V3 descriptor (v0.4.1)
+├── README.md                             # Project overview, setup, and usage guide
+├── PHASE5_RESEARCH_PLAN.md               # Original Phase 5 research governance & plan
+├── assets/icons/                         # Extension icons (16, 48, 128 px)
+├── background/service-worker.js          # MV3 background service worker & injection coordinator
+├── content/                              # In-page DOM styler, SPA MutationObserver, controller
+├── core/                                 # Profiles (v2.0.0), TRUSTED_CONTEXTS storage, assessment math
+├── options/                              # Full-tab Workspace UI (Profiles & Calibration/Tasks)
+├── tests/                                # Node.js Chrome extension automated tests (Phases 1–4.1)
+│   ├── test_all_phases.js
+│   └── test_phase4.js
+├── docs/                                 # Release engineering, architecture, science & validation docs
+│   ├── FINAL_SYSTEM_ARCHITECTURE.md
+│   ├── FINAL_RESEARCH_REPORT.md
+│   ├── FINAL_VALIDATION_REPORT.md
+│   └── SCIENTIFIC_LIMITATIONS_AND_SAFETY.md
+└── research/                             # Isolated offline computational optics workspace
+    ├── README.md
+    ├── configs/phase54_benchmark_config.json
+    ├── data/benchmarks/                  # dataset_manifest.json + 42 deterministic 512x512 targets
+    ├── docs/                             # PHASE51..54 detailed technical documentation
+    ├── src/visionfree_research/          # optics/, simulation/, dataset_generator.py, dataset_manifest.py
+    ├── tests/                            # 22 pytest modules (183 tests across Phases 5.0–5.4.1)
+    ├── requirements-py314-lock.txt       # Exact Python 3.14 lockfile
+    └── requirements-lock.txt             # Exact Python 3.9 lockfile
 ```
 
 ---
 
-## 8. Features Reserved for Phase 5 and Later
+## 7. Installation & Setup Guide
 
-The following capabilities belong strictly to future research stages:
-- **Phase 5:** Experimental optical blur modeling, Point Spread Function (PSF) inverse filtering, directional SVG convolution matrices, and WebGL shader prototyping.
-- **Phase 6:** Cross-platform multi-DPI parity audits, font-smoothing adaptations, and Chrome Web Store release preparation.
+### 7.1 Loading the Chrome Extension (macOS & Windows)
+1. Clone or open the repository folder (`VISION FREE` / `VISIONFREE`).
+2. Open Google Chrome or Chromium and navigate to `chrome://extensions`.
+3. Enable **Developer mode** (toggle in the top-right corner).
+4. Click **Load unpacked** and select the root repository directory containing [`manifest.json`](manifest.json).
+5. Click the **VISIONFREE** toolbar icon on any `http://` or `https://` page to toggle typography adaptation, or open the extension **Options** page to manage profiles and run manual calibration or reading tasks.
+
+### 7.2 Setting Up the Python Research Environments
+
+#### macOS / Linux (`bash` / `zsh`)
+```bash
+# Option A: Primary Python 3.14 environment
+python3.14 -m venv research/.venv314
+source research/.venv314/bin/activate
+pip install --upgrade pip
+pip install -r research/requirements-py314-lock.txt
+
+# Option B: Legacy Python 3.9 compatibility environment
+python3.9 -m venv research/.venv
+source research/.venv/bin/activate
+pip install --upgrade pip
+pip install -r research/requirements-lock.txt
+```
+
+#### Windows (PowerShell)
+```powershell
+# Primary Python 3.14 environment
+py -3.14 -m venv research\.venv314
+.\research\.venv314\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r research\requirements-py314-lock.txt
+```
+
+#### Windows (`cmd.exe`)
+```cmd
+py -3.14 -m venv research\.venv314
+research\.venv314\Scripts\activate.bat
+pip install -r research\requirements-py314-lock.txt
+```
+
+---
+
+## 8. Running Tests & Reproducing Experiments
+
+### 8.1 Chrome Extension Test Suite (Node.js)
+```bash
+node tests/test_all_phases.js
+node tests/test_phase4.js
+```
+
+### 8.2 Offline Computational Optics Suite (`pytest`)
+```bash
+# macOS / Linux — Primary Python 3.14
+PYTHONPATH=research/src research/.venv314/bin/pytest research/tests/ -v
+
+# macOS / Linux — Legacy Python 3.9
+PYTHONPATH=research/src research/.venv/bin/pytest research/tests/ -v
+```
+On Windows PowerShell:
+```powershell
+$env:PYTHONPATH="research\src"
+.\research\.venv314\Scripts\pytest.exe research\tests\ -v
+```
+
+### 8.3 Reproducing the Phase 5.4 Benchmark (`252` Trials + Sweep + Figures)
+Outputs are written under `research/results/phase54/` (excluded from Git via [`research/.gitignore`](research/.gitignore)):
+```bash
+# Run full 42-target x 6-case benchmark (252 trials) + regularization sensitivity sweep
+PYTHONPATH=research/src research/.venv314/bin/python -m visionfree_research.simulation.experiments_precomp
+
+# Generate 300-DPI comparative, edge-profile, sweep, saturation, and failure figures
+PYTHONPATH=research/src research/.venv314/bin/python -m visionfree_research.simulation.visualize_precomp
+```
+
+---
+
+## 9. Dataset Summary & Verified Experimental Results
+
+### 9.1 Synthetic Benchmark Dataset
+[`research/data/benchmarks/dataset_manifest.json`](research/data/benchmarks/dataset_manifest.json) catalogs **42 `512x512` 8-bit grayscale sRGB PNG targets** generated deterministically with `seed=42` (`13` `text`, `9` `line`, `8` `contrast`, `7` `geometric`, `5` `edge`), all integrity-verified via SHA-256 hashes. Original benchmark targets are strictly immutable.
+
+### 9.2 Key Phase 5.4 Empirical Outcomes (252 Trials on Desktop `24" FHD`, `65 cm`)
+
+| Metric Across All 252 Trials | Uncompensated Blur | Wiener (`1e-3`) | Tikhonov (`1e-3`) | Richardson–Lucy (`30 it`) | **Constrained MFISTA (`[0, 1]`)** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Mean Linear PSNR (dB)** | $23.26$ | $19.33$ | $19.39$ | $23.35$ | **$25.68$** |
+| **Mean sRGB PSNR (dB)** | $20.66$ | $17.83$ | $17.82$ | $22.93$ | **$22.76$** |
+| **Mean Linear RMSE** | $0.1444$ | $0.2264$ | $0.2333$ | $0.1823$ | **$0.1389$** |
+| **Mean Out-of-Bounds Raw (%)** | $0.00\%$ | $55.59\%$ | $59.39\%$ | $22.23\%$ | **$0.00\%$** |
+
+- **Monotonic Linear Safety:** Constrained MFISTA never degraded linear-light PSNR on any of the $252$ trials ($\min \Delta \text{PSNR}_{\text{lin}} = 0.00\text{ dB}$, median $+0.22\text{ dB}$, mean $+2.43\text{ dB}$) and met all operational computational acceptance criteria in **$139 / 252$ trials (`55.2%`)** (`87.2%` of `text`, `81.2%` of `contrast`, `0.0%` of binary `edge` targets).
+- **Physical Dynamic-Range Constraint:** Interior-contrast bars (`contrast_bars_michelson_25.png`, $L \in [0.376, 0.624]$) gained **$+6.93\text{ dB}$ linear / $+6.83\text{ dB}$ sRGB** at $+0.50\text{ DS}$, whereas binary step edges and white-on-black text hit physical $0/1$ bounds immediately (`edge`: `0/30` pass; `text_sans_14pt_regular_wob.png` drops `-0.09` to `-0.60 dB` in sRGB due to the IEC 61966-2-1 near-black $12.92\times$ slope).
+- **No Universal Regularizer:** Sweeps across $\lambda \in [10^{-5}, 1.0]$ confirm optimal regularization depends on scene dynamic range and optical blur severity.
+
+Full methodology, case-by-case tables, and limitations appear in [`docs/FINAL_RESEARCH_REPORT.md`](docs/FINAL_RESEARCH_REPORT.md) and [`research/docs/PHASE54_INVERSE_PRECOMPENSATION.md`](research/docs/PHASE54_INVERSE_PRECOMPENSATION.md).
+
+---
+
+## 10. Privacy, Safety & Limitations
+
+- **Browser Storage Privacy:** Profiles and assessments remain local inside `chrome.storage.local` protected by `TRUSTED_CONTEXTS`; [`core/storage.js`](core/storage.js) enforces `sanitizeDisplayPreferences()` so prescription data and assessment history are never injected into webpages or transmitted over networks. **`chrome.storage.local` is standard browser-local storage, not an encrypted medical-record vault.**
+- **Optical & Hardware Constraints:** Modeling assumes static `4.0 mm` pupils, monochromatic $550\text{ nm}$ illumination (excluding $\sim 2.0\text{ D}$ LCA), square flat pixels, fixed viewing distances, and scalar single-eye wavefronts (ordinary 2D displays cannot optically compensate bilateral anisometropia).
+- **CPU Runtime:** Iterative `512x512` MFISTA optimization required `81.7–1750.5 ms` (`494.6 ms` median) and `220.7 MB` peak Python memory, establishing that unconstrained CPU solvers are not yet $60\text{ Hz}$ real-time.
+- **Verification Record:** Complete post-edit Python 3.14, Python 3.9, Node.js, and dataset SHA-256 results are documented in [`docs/FINAL_VALIDATION_REPORT.md`](docs/FINAL_VALIDATION_REPORT.md).
+- **Future Perceptual Work:** Any human study evaluating actual visual comfort or legibility must follow non-clinical perceptual research protocols with formal ethics review, informed consent, and qualified vision-science oversight.

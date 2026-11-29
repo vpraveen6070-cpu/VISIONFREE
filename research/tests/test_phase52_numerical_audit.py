@@ -22,16 +22,12 @@ from scipy.optimize import root_scalar
 from visionfree_research.optics.sampling import (
     create_fft_pupil_grid,
     compute_nyquist_grid_size,
-    compute_max_phase_gradient,
-    select_fft_grid_size,
-    evaluate_phase_sampling,
 )
 from visionfree_research.optics.fourier_optics import (
     fraunhofer_propagation,
     compute_psf,
     compute_otf,
     analytical_airy_zeros,
-    analytical_airy_psf,
     analytical_diffraction_limited_mtf,
     pupil_autocorrelation_otf,
 )

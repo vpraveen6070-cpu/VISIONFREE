@@ -42,7 +42,7 @@ import math
 import platform
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
 from PIL import Image
@@ -53,7 +53,6 @@ from visionfree_research.optics.fourier_optics import (
     compute_psf,
 )
 from visionfree_research.optics.power_vectors import (
-    PowerVector,
     prescription_to_power_vector,
 )
 from visionfree_research.optics.pupil import compute_wavefront_phase
@@ -67,11 +66,9 @@ from visionfree_research.simulation.convolution import (
 from visionfree_research.simulation.display_geometry import (
     DisplayGeometry,
     SCENARIO_DESKTOP_STANDARD,
-    SCENARIO_LAPTOP_HIGHDPI,
-    SCENARIO_MOBILE_SMARTPHONE,
     STANDARD_DISPLAY_SCENARIOS,
 )
-from visionfree_research.simulation.forward_model import SimulationResult, save_simulation_result, simulate_forward_blur
+from visionfree_research.simulation.forward_model import simulate_forward_blur
 from visionfree_research.simulation.psf_kernel import create_image_psf_kernel
 
 

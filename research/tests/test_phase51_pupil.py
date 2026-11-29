@@ -24,7 +24,6 @@ import pytest
 from visionfree_research.optics.power_vectors import PowerVector
 from visionfree_research.optics.pupil import (
     DEFAULT_WAVELENGTH_PHOTOPIC,
-    PupilGrid,
     compute_wavefront_phase,
     create_pupil_grid,
     generalized_pupil_function,
